@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev/test artifacts
+*.log
+.nextdevlogs*
+screenshot_test.cjs
+ss-*.png
+landing-navbar.png
