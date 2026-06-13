@@ -9,7 +9,7 @@ const SEGMENTS = [
     label: 'AI Strategy',
     color: '#0A0A0A',
     hover: '#1C1C1C',
-    tagline: 'Chart your AI north star',
+    tagline: 'Chart your AI journey',
     items: [
       'AI CoE Design & Setup',
       'AI Use Case Roadmap',
@@ -35,7 +35,7 @@ const SEGMENTS = [
     label: 'AI Audit',
     color: '#111111',
     hover: '#1C1C1C',
-    tagline: 'Trust through transparency',
+    tagline: 'Assess your AI landscape',
     items: [
       'SME-Led Audit',
       'Technical Audit',
@@ -52,18 +52,6 @@ const SEGMENTS = [
       'Enterprise AI Training',
       'C-Suite Workshops',
       'Field AI Adoption',
-    ],
-  },
-  {
-    id: 'others',
-    label: 'Others',
-    color: '#0C0C0C',
-    hover: '#1C1C1C',
-    tagline: 'Advisory & leadership',
-    items: [
-      'Fractional CAO',
-      'CXO Coaching (1:1)',
-      'Small Group Coaching',
     ],
   },
 ] as const;
@@ -97,13 +85,11 @@ export default function AIOfferingsWheel() {
   const n = SEGMENTS.length;
   const each = 360 / n;
 
-  const activeSegment = SEGMENTS.find(s => s.id === active)!;
-
   return (
-    <section id="offerings" className="pt-4 pb-10 bg-white">
+    <section id="offerings" className="pt-1 pb-10 bg-white">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="text-center mb-5">
+        <div className="text-center mb-2">
           <span className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600">
             
           </span>
@@ -113,13 +99,24 @@ export default function AIOfferingsWheel() {
           <div className="divider-gold mt-4" />
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
 
           {/* Wheel */}
-          <div className="flex-shrink-0 w-full max-w-[480px] mx-auto lg:mx-0">
+          <div className="flex-shrink-0 w-full max-w-[440px] mx-auto lg:mx-0 lg:-ml-5">
             <svg viewBox="0 0 480 480" className="w-full drop-shadow-xl">
+              <defs>
+                <linearGradient id="wheelGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#F0D061" />
+                  <stop offset="100%" stopColor="#C49528" />
+                </linearGradient>
+                <linearGradient id="wheelNavy" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#16294A" />
+                  <stop offset="100%" stopColor="#0A1830" />
+                </linearGradient>
+              </defs>
+
               <circle cx={cx} cy={cy} r={ro + 14} fill="none"
-                stroke={`rgba(131, 130, 126, 0.12)`} strokeWidth="28" />
+                stroke={`rgba(201,168,76,0.10)`} strokeWidth="28" />
 
               {SEGMENTS.map((seg, i) => {
                 const a1 = i * each + gap / 2;
@@ -137,26 +134,26 @@ export default function AIOfferingsWheel() {
                      onMouseEnter={() => setActive(seg.id)}
                      style={{ cursor: 'pointer' }}>
                     <path d={arcPath(cx, cy, ri + 3, ro, a1, a2)}
-                          fill={isActive ? seg.hover : seg.color}
-                          stroke={isActive ? GOLD : 'rgba(201,168,76,0.20)'}
-                          strokeWidth={isActive ? 2 : 1}
+                          fill={isActive ? 'url(#wheelGold)' : 'url(#wheelNavy)'}
+                          stroke={GOLD}
+                          strokeWidth={isActive ? 2.5 : 1.2}
                           style={{ transition: 'all 0.22s ease' }} />
                     {isActive && (
                       <path d={arcPath(cx, cy, ro + 1, ro + 12, a1, a2)}
-                            fill={`${GOLD}25`} />
+                            fill={`${GOLD}33`} />
                     )}
-                    <text x={labelPos.x} y={labelPos.y - (line2 ? 7 : 0)}
+                    <text x={labelPos.x} y={labelPos.y - (line2 ? 9 : 0)}
                           textAnchor="middle"
-                          fill={isActive ? '#ffffff' : 'rgba(255,255,255,0.75)'}
-                          fontSize="11" fontFamily="Inter,sans-serif" fontWeight="700"
+                          fill={isActive ? '#0A1830' : 'rgba(255,255,255,0.9)'}
+                          fontSize="16" fontFamily="Inter,sans-serif" fontWeight="800"
                           style={{ transition: 'fill 0.2s', pointerEvents: 'none' }}>
                       {line1}
                     </text>
                     {line2 && (
-                      <text x={labelPos.x} y={labelPos.y + 8}
+                      <text x={labelPos.x} y={labelPos.y + 10}
                             textAnchor="middle"
-                            fill={isActive ? 'rgba(255,255,255,0.90)' : 'rgba(255,255,255,0.55)'}
-                            fontSize="10" fontFamily="Inter,sans-serif" fontWeight="500"
+                            fill={isActive ? 'rgba(10,24,48,0.88)' : 'rgba(255,255,255,0.68)'}
+                            fontSize="13" fontFamily="Inter,sans-serif" fontWeight="600"
                             style={{ transition: 'fill 0.2s', pointerEvents: 'none' }}>
                         {line2}
                       </text>
@@ -167,45 +164,56 @@ export default function AIOfferingsWheel() {
 
               {/* Centre */}
               <circle cx={cx} cy={cy} r={ri}
-                fill="#FAFAF8" stroke={`rgba(201,168,76,0.35)`} strokeWidth="1.5" />
+                fill="#FAFAF8" stroke={`rgba(201,168,76,0.40)`} strokeWidth="1.5" />
               <circle cx={cx} cy={cy} r={ri - 10}
-                fill="none" stroke={`rgba(201,168,76,0.12)`} strokeWidth="1" />
-              <text x={cx} y={cy - 9} textAnchor="middle"
-                    fill={`rgba(201,168,76,0.95)`} fontSize="14"
+                fill="none" stroke={`rgba(201,168,76,0.15)`} strokeWidth="1" />
+              <text x={cx} y={cy - 4} textAnchor="middle"
+                    fill={`rgba(196,149,40,0.98)`} fontSize="28"
                     fontFamily="Playfair Display,serif" fontWeight="700">
                 AI
               </text>
-              <text x={cx} y={cy + 9} textAnchor="middle"
-                    fill={`rgba(201,168,76,0.95)`} fontSize="14"
+              <text x={cx} y={cy + 22} textAnchor="middle"
+                    fill={`rgba(196,149,40,0.98)`} fontSize="18"
                     fontFamily="Playfair Display,serif" fontWeight="700">
                 Offerings
               </text>
             </svg>
           </div>
 
-          {/* Detail panel */}
-          <div className="flex-1 min-h-[220px]">
-            <div key={active} className="page-fade-in">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-2 h-8 rounded-full bg-gold-500" />
-                <span className="text-xs font-bold tracking-[0.22em] uppercase text-gold-600">
-                  {activeSegment.tagline}
-                </span>
-              </div>
-
-              <h3 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl font-bold text-navy-800 mb-5">
-                {activeSegment.label}
-              </h3>
-
-              <ul className="space-y-3 mb-8">
-                {activeSegment.items.map(item => (
-                  <li key={item} className="flex items-center gap-3 group">
-                    <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold-500" />
-                    <span className="text-navy-600/75 text-base group-hover:text-navy-800 transition-colors">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Detail boxes — all four side by side, faded by default; the
+              segment hovered on the wheel glows gold and turns bold. */}
+          <div className="flex-1 w-full grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {SEGMENTS.map(seg => {
+              const isActive = active === seg.id;
+              return (
+                <div key={seg.id}
+                     onMouseEnter={() => setActive(seg.id)}
+                     className="rounded-2xl p-4 cursor-default transition-all duration-300"
+                     style={{
+                       background: isActive ? 'rgba(201,168,76,0.10)' : 'rgba(13,31,60,0.02)',
+                       border: `1px solid ${isActive ? 'rgba(201,168,76,0.60)' : 'rgba(13,31,60,0.10)'}`,
+                       boxShadow: isActive ? '0 0 24px rgba(201,168,76,0.32)' : 'none',
+                       opacity: isActive ? 1 : 0.55,
+                     }}>
+                  <span className="block text-[11px] font-bold tracking-[0.18em] uppercase mb-3"
+                        style={{ color: isActive ? '#9E7818' : 'rgba(13,31,60,0.45)' }}>
+                    {seg.tagline}
+                  </span>
+                  <ul className="space-y-1.5">
+                    {seg.items.map(item => (
+                      <li key={item} className="flex items-start gap-1.5">
+                        <span className="flex-shrink-0 w-1 h-1 rounded-full mt-1.5"
+                              style={{ background: isActive ? GOLD : 'rgba(13,31,60,0.30)' }} />
+                        <span className="text-[12.5px] leading-snug"
+                              style={{ color: isActive ? '#27324A' : 'rgba(13,31,60,0.50)', fontWeight: isActive ? 600 : 400 }}>
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
 

@@ -255,9 +255,12 @@ export default function AboutPage() {
                   <p className="text-sm text-navy-600/70 italic">
                     Additional partners & sponsors across cloud, data, and AI ecosystems.
                   </p>
-                  <Link href="/partners" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-gold-500">
-                    View Partners <ArrowRight size={11} />
-                  </Link>
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-400 cursor-default select-none">
+                    View Partners
+                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-600 border border-gold-500/30">
+                      Coming Soon
+                    </span>
+                  </span>
                 </div>
               </div>
             </div>

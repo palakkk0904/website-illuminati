@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
@@ -26,12 +26,6 @@ const CONTACT_OPTIONS = [
     value: 'Remote-first, Mumbai , Bangalore ',
     desc: 'Serving clients globally',
   },
-  {
-    icon: <Clock className="w-5 h-5" />,
-    title: 'Response Time',
-    value: 'Within 24 hours',
-    desc: 'We respond to all enquiries within one business day',
-  },
 ];
 
 
@@ -43,12 +37,12 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,168,76,0.06)_0%,transparent_65%)]" />
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <span className="text-gold-600 text-xs font-bold tracking-[0.25em] uppercase">Get in Touch</span>
-          <h1 className="mt-4 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+          <h1 className="mt-1 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
             Start the Conversation
           </h1>
           <div className="divider-gold mt-5 mb-6" />
           <p className="text-navy-600/70 max-w-xl mx-auto text-base">
-            No sales pitch. Just an honest conversation about your AI goals — and whether we are the right people to help you achieve them.
+            
           </p>
         </div>
       </section>
@@ -73,20 +67,6 @@ export default function ContactPage() {
                   </div>
                 </div>
               ))}
-
-              <div className="p-5 bg-gold-500/8 border border-gold-500/25 rounded-2xl mt-8">
-                <h3 className="text-navy-800 font-semibold text-sm mb-2">Free 30-Min Strategy Call</h3>
-                <p className="text-navy-600/65 text-xs leading-relaxed mb-4">
-                  Tell us about your AI challenge. We will come prepared with relevant examples, initial hypotheses, and honest advice — even if you do not end up working with us.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {['No obligation', '100% confidential', 'Real value, not a pitch'].map((b) => (
-                    <span key={b} className="text-[10px] font-semibold text-gold-700 bg-gold-500/10 border border-gold-500/25 rounded-full px-2 py-0.5">
-                      ✓ {b}
-                    </span>
-                  ))}
-                </div>
-              </div>
             </div>
 
             {/* Form */}

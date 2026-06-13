@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Mail, Globe, Share2 } from 'lucide-react';
 
-const FOOTER_LINKS = {
+const FOOTER_LINKS: Record<string, { label: string; href: string; soon?: boolean }[]> = {
   Company: [
     { label: 'About Us', href: '/home' },
     { label: 'Our Services & Offerings', href: '/services' },
@@ -13,13 +12,13 @@ const FOOTER_LINKS = {
   Resources: [
     { label: 'Use Cases', href: '/explore#use-cases' },
     { label: 'Case Studies', href: '/explore#testimonials' },
-    { label: 'Partners & Advisors', href: '/partners' },
+    { label: 'Partners & Advisors', href: '/partners', soon: true },
     { label: 'Leadership Speaks', href: '/clients' },
   ],
   Connect: [
     { label: 'Contact Us', href: '/contact' },
     { label: 'Clients', href: '/clients' },
-    { label: 'Become a Partner', href: '/partners' },
+    { label: 'Become a Partner', href: '/partners', soon: true },
   ],
 };
 
@@ -40,26 +39,9 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-white/50 text-[15px] leading-relaxed max-w-xs mb-6">
-              An AI-first advisory firm helping enterprises unlock measurable value through Gen AI, Agentic AI, and Machine Learning — from strategy to production.
+            <p className="text-white/50 text-[15px] leading-relaxed max-w-xs">
+              Building intelligent solutions that create real business value—lean by design, tailored to your needs, future-ready, and AI-native. Your trusted partner for transformative growth.
             </p>
-
-            <div className="flex gap-3">
-              {[
-                { icon: <Share2 size={16} />, label: 'LinkedIn', href: '#' },
-                { icon: <Globe size={16} />, label: 'Website', href: '#' },
-                { icon: <Mail size={16} />, label: 'Email', href: 'mailto:hello@illuminaticonsulting.ai' },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-white/10 hover:border-gold-500/50 flex items-center justify-center text-white/50 hover:text-gold-400 transition-all hover:scale-110"
-                >
-                  {s.icon}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Link columns */}
@@ -71,12 +53,18 @@ export default function Footer() {
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-[15px] text-white/55 hover:text-gold-300 transition-colors hover:translate-x-0.5 inline-block"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.soon ? (
+                      <span className="text-[15px] text-white/30 inline-block cursor-default select-none">
+                        {link.label} — Coming Soon
+                      </span>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-[15px] text-white/55 hover:text-gold-300 transition-colors hover:translate-x-0.5 inline-block"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

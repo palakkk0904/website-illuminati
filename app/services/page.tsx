@@ -22,11 +22,10 @@ export default function ServicesPage() {
   return (
     <div className="page-fade-in">
       {/* Hero */}
-      <section className="pt-12 pb-0 bg-cream-50 relative overflow-hidden">
+      <section className="pt-4 pb-0 bg-cream-50 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(201,168,76,0.07)_0%,transparent_60%)]" />
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center pb-8">
-          <span className="text-gold-600 text-xs font-bold tracking-[0.25em] uppercase"></span>
-          <h1 className="mt-4 font-[family-name:var(--font-playfair)] text-4xl sm:text-5xl font-bold text-navy-900 leading-tight">
+          <h1 className="font-[family-name:var(--font-playfair)] text-4xl sm:text-5xl font-bold text-navy-900 leading-tight">
             AI Services That{' '}
             <span className="gold-shimmer">Deliver Results</span>
           </h1>

@@ -6,30 +6,29 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 /* ── Dropdown definitions ─────────────────────────────── */
-const DROPDOWNS: Record<string, { label: string; href: string }[]> = {
+const DROPDOWNS: Record<string, { label: string; href: string; disabled?: boolean }[]> = {
   'About Us': [
-    { label: 'Who We Are',               href: '/home#who-we-are'    },
-    { label: 'Why Us',                   href: '/home#why-us'        },
-    { label: 'Meet Our Team',            href: '/home#meet-our-team' },
-    { label: 'Our Tech Stack & Toolkit', href: '/home#tech'          },
+    { label: 'Who We Are',    href: '/home#who-we-are'    },
+    { label: 'Why Us',        href: '/home#why-us'        },
+    { label: 'Meet Our Team', href: '/home#meet-our-team' },
   ],
   'Our Services & Offerings': [
     { label: 'Our AI Offerings',                               href: '/services#offerings'  },
-    { label: 'Engagement Model — Our Role in Your AI Journey', href: '/services#engagement' },
+    { label: 'Roles we Play', href: '/services#engagement' },
   ],
   'Explore Hub': [
     { label: 'Use Cases Library',           href: '/explore#use-cases' },
     { label: 'POCs, Pilots & Demo Results', href: '/explore#demos'     },
-    { label: 'Agentic Storefront',                  href: '/storefront'        },
+    { label: 'Agentic Storefront — Coming Soon', href: '/storefront', disabled: true },
   ],
 };
 
-const NAV_LINKS = [
+const NAV_LINKS: { label: string; href: string; disabled?: boolean }[] = [
   { label: 'About Us',                 href: '/home'     },
   { label: 'Our Services & Offerings', href: '/services' },
   { label: 'Explore Hub',              href: '/explore'  },
   { label: 'Leadership Speaks',        href: '/clients'  },
-  { label: 'Partners & Advisors',      href: '/partners' },
+  { label: 'Partners & Advisors',      href: '/partners', disabled: true },
   { label: 'Careers',                  href: '/careers'  },
   { label: 'Contact Us',               href: '/contact'  },
 ];
@@ -112,6 +111,19 @@ export default function Navigation() {
                 const hasMenu = !!DROPDOWNS[link.label];
                 const isOpen  = openMenu === link.label;
 
+                if (link.disabled) {
+                  return (
+                    <div key={link.href} className="relative">
+                      <span className="px-3 py-1.5 text-[14.5px] font-medium rounded-md whitespace-nowrap flex items-center gap-1.5 text-white/40 cursor-default select-none">
+                        {link.label}
+                        <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-400 border border-gold-500/30">
+                          Coming Soon
+                        </span>
+                      </span>
+                    </div>
+                  );
+                }
+
                 return (
                   <div key={link.href} className="relative"
                        onMouseEnter={() => openDropdown(link.label)}
@@ -146,10 +158,17 @@ export default function Navigation() {
                                border: '1px solid rgba(201,168,76,0.22)',
                              }}>
                           {DROPDOWNS[link.label].map((item) => (
-                            <Link key={item.href} href={item.href}
-                                  className="block px-4 py-2.5 text-[13.5px] text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-white/5 last:border-0">
-                              {item.label}
-                            </Link>
+                            item.disabled ? (
+                              <span key={item.label}
+                                    className="block px-4 py-2.5 text-[13.5px] text-white/40 border-b border-white/5 last:border-0 cursor-default select-none">
+                                {item.label}
+                              </span>
+                            ) : (
+                              <Link key={item.href} href={item.href}
+                                    className="block px-4 py-2.5 text-[13.5px] text-white/70 hover:text-white hover:bg-white/5 transition-colors border-b border-white/5 last:border-0">
+                                {item.label}
+                              </Link>
+                            )
                           ))}
                         </div>
                       </div>
@@ -197,6 +216,19 @@ export default function Navigation() {
               const active  = pathname === link.href;
               const hasMenu = !!DROPDOWNS[link.label];
               const mOpen   = openMenu === link.label;
+
+              if (link.disabled) {
+                return (
+                  <div key={link.href} className="flex items-center gap-2 px-6 py-3"
+                       style={{ animationDelay: `${idx * 40}ms` }}>
+                    <span className="text-sm font-medium text-navy-400 cursor-default select-none">{link.label}</span>
+                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-600 border border-gold-500/30">
+                      Coming Soon
+                    </span>
+                  </div>
+                );
+              }
+
               return (
                 <div key={link.href}>
                   <div className="flex items-center justify-between">
@@ -217,10 +249,17 @@ export default function Navigation() {
                   {hasMenu && mOpen && (
                     <div className="bg-cream-50 border-b border-cream-100">
                       {DROPDOWNS[link.label].map(item => (
-                        <Link key={item.href} href={item.href}
-                              className="block px-10 py-2.5 text-xs text-navy-600 hover:text-gold-600 transition-colors">
-                          {item.label}
-                        </Link>
+                        item.disabled ? (
+                          <span key={item.label}
+                                className="block px-10 py-2.5 text-xs text-navy-400 cursor-default select-none">
+                            {item.label}
+                          </span>
+                        ) : (
+                          <Link key={item.href} href={item.href}
+                                className="block px-10 py-2.5 text-xs text-navy-600 hover:text-gold-600 transition-colors">
+                            {item.label}
+                          </Link>
+                        )
                       ))}
                     </div>
                   )}

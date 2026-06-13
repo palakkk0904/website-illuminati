@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Briefcase, MapPin, Zap, TrendingUp, Globe } from 'lucide-react';
+import { ArrowRight, Briefcase, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Careers',
@@ -37,24 +37,6 @@ const OPEN_ROLES = [
   },
 ];
 
-const CULTURE = [
-  {
-    Icon: Zap,
-    title: 'High Impact',
-    desc: 'Real business stakes on every engagement — your work gets deployed and measured.',
-  },
-  {
-    Icon: TrendingUp,
-    title: 'Fast Growth',
-    desc: 'More problem types, more clients, more outcomes — growth happens faster here.',
-  },
-  {
-    Icon: Globe,
-    title: 'Remote & Good Culture',
-    desc: 'Remote-first. We value self-discipline, trust, and a culture built on ownership.',
-  },
-];
-
 export default function CareersPage() {
   return (
     <div className="page-fade-in">
@@ -70,31 +52,34 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Culture — 3 compact cards */}
-      <section className="py-8 bg-cream-50">
-        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-3 gap-6">
-            {CULTURE.map((c) => (
-              <div key={c.title} className="bg-white rounded-2xl p-6 border border-gold-500/10 hover:border-gold-500/30 transition-all hover:shadow-sm flex gap-4 items-start">
-                <div className="w-11 h-11 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-500 flex-shrink-0">
-                  <c.Icon size={20} />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-navy-800 mb-1">{c.title}</h3>
-                  <p className="text-sm text-navy-600/70 leading-relaxed">{c.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* Culture — our way of working & values */}
+      <section className="pt-8 pb-3 bg-cream-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-base sm:text-lg leading-relaxed text-navy-700/80 text-center">
+            Business has a growth idea, a challenge that needs an analytical hack. We help design the solution,
+            implement and enable the business to run with it. 
+          </p>
+
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-navy-700/80 text-center">
+            We would love every team member and our ecosystem partners to bring an{' '}
+            <span className="font-bold text-gold-700">entrepreneurial mindset</span> and a{' '}
+            <span className="font-bold text-gold-700">“can do” attitude</span> — to{' '}
+            <span className="font-bold text-gold-700">be biased for action</span>,{' '}
+            <span className="font-bold text-gold-700">be customer centric</span>, {' '}
+            <span className="font-bold text-gold-700">be good to your team</span>,{' '}
+            <span className="font-bold text-gold-700">deliver like it is your legacy</span>, strive to be the{' '}
+            <span className="font-bold text-gold-700">best in what we do</span>, and{' '}
+            <span className="font-bold text-gold-700">do it with passion, honesty and integrity !</span> 
+            
+          </p>
         </div>
       </section>
 
       {/* Open roles */}
-      <section className="py-10 bg-white">
+      <section className="pt-4 pb-10 bg-white">
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-sm font-bold tracking-[0.25em] uppercase text-gold-600">Open Positions</span>
-            <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-800">
+          <div className="text-center mb-8">
+            <h2 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-black">
               Current Openings
             </h2>
             <div className="divider-gold mt-4" />

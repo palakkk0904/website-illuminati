@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import WhySuited from '@/components/WhySuited';
-import { ArrowRight, Target, Globe, BookOpen, ChevronRight } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
 
 function SectionHeader({ tag, title }: { tag: string; title: string }) {
   return (
@@ -18,75 +19,180 @@ function SectionHeader({ tag, title }: { tag: string; title: string }) {
 }
 
 function WhoWeAre() {
+  const principles = ['Value First', 'Lean by Design', 'Tailored to your Reality', 'Future-Proof', 'AI-Native'];
+
+  // three intro lines, revealed one after another with a 0.8s gap.
+  // `hl: true` segments are highlighted (gold + bold); the rest is bold navy.
+  const lines: { t: string; hl?: boolean }[][] = [
+    [
+      { t: 'We want to be your ' },
+      { t: '‘trusted’ AI partner', hl: true },
+    ],
+    [
+      { t: 'We aim to ' },
+      { t: 'unlock value faster', hl: true },
+      { t: ' with AI that ' },
+      { t: 'fits, scales, and lasts', hl: true },
+    ],
+    [
+      { t: 'Combining ' },
+      { t: 'business context', hl: true },
+      { t: ', ' },
+      { t: 'AI innovation', hl: true },
+      { t: ', and ' },
+      { t: 'pragmatic execution', hl: true },
+      { t: ' to deliver ' },
+      { t: 'value today', hl: true },
+      { t: ' while building ' },
+      { t: 'capabilities for tomorrow', hl: true },
+    ],
+  ];
+
   return (
     <section id="who-we-are" className="py-10 bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader tag="Who We Are" title="Intelligence Engineered. Precision Delivered." />
-
-        {/* Intro copy */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <p className="text-navy-600/80 leading-relaxed text-lg mb-4">
-            Illuminati Consulting is an AI-first advisory firm helping enterprises unlock measurable value
-            through Generative AI, Agentic AI, and Machine Learning — from strategy to production.
-          </p>
-          <p className="text-navy-600/70 leading-relaxed text-base">
-            
-          </p>
-        </div>
-
-        {/* Stats (left) + Vision & Mission (right) */}
-        <div className="grid md:grid-cols-2 gap-10 items-start">
-
-          {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-5">
-            {[
-              { value: '21+', label: 'Years AI Expertise' },
-              { value: '20+', label: 'Enterprise Clients' },
-              { value: '50+', label: 'AI Use Cases Delivered' },
-              { value: '3×',  label: 'Avg ROI on AI Investments' },
-            ].map(s => (
-              <div key={s.label} className="service-card rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-                <div className="font-[family-name:var(--font-playfair)] text-4xl font-bold gold-shimmer stat-number mb-2">
-                  {s.value}
-                </div>
-                <div className="text-navy-600/60 text-base">{s.label}</div>
-              </div>
+      <div className="max-w-screen-xl mx-auto px-4 sm:px-5 lg:px-7">
+        <div className="text-center mb-10">
+          <span className="text-sm font-bold tracking-[0.25em] uppercase text-gold-500">Who We Are</span>
+          <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-xl sm:text-2xl lg:text-3xl font-bold text-navy-800 leading-relaxed lg:whitespace-nowrap">
+            {principles.map((p, i) => (
+              <span key={p} className="inline-block">
+                {p}.{i < principles.length - 1 && <>&nbsp;&nbsp;</>}
+              </span>
             ))}
-          </div>
-
-          {/* Vision & Mission compact cards */}
-          <div className="grid grid-cols-2 gap-5 items-stretch">
-            <div className="service-card rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-500 flex-shrink-0">
-                  <Globe size={18} />
-                </div>
-                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-navy-800">Vision</h3>
-              </div>
-              <p className="text-navy-600/70 leading-relaxed text-[15px]">
-                To be the most trusted AI partner for enterprises navigating the intelligence revolution — enabling every organisation to harness AI with confidence, speed, and integrity.
-              </p>
-            </div>
-
-            <div className="service-card rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-500 flex-shrink-0">
-                  <Target size={18} />
-                </div>
-                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-navy-800">Mission</h3>
-              </div>
-              <p className="text-navy-600/70 leading-relaxed text-[15px]">
-                To decode the AI landscape, engineer precision solutions that create measurable business outcomes, and build the organisational capability to sustain that advantage — from first prototype to full-scale production.
-              </p>
-            </div>
-          </div>
+          </h2>
+          <div className="divider-gold mt-4 !w-72" />
         </div>
 
-        {/* CTA button */}
-        <div className="text-center mt-12">
-          <Link href="#meet-our-team" className="btn-navy inline-flex items-center gap-2 px-8 py-3 rounded-full text-sm">
-            Meet Our Team <ArrowRight size={15} />
-          </Link>
+        {/* Intro copy — each line fades/rises in turn, 0.8s apart */}
+        <div className="text-center max-w-5xl mx-auto mb-8 space-y-2">
+          {lines.map((segs, i) => (
+            <motion.p
+              key={i}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.8 }}
+              className={`text-navy-700 font-semibold leading-relaxed text-lg ${i === 2 ? 'lg:whitespace-nowrap' : ''}`}
+            >
+              {segs.map((s, j) =>
+                s.hl ? (
+                  <span key={j} className="font-bold text-gold-600">{s.t}</span>
+                ) : (
+                  <span key={j}>{s.t}</span>
+                ),
+              )}
+            </motion.p>
+          ))}
+        </div>
+
+        {/* Stats — four across, with a warm gold glow */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            { value: '21+', label: 'Years AI Experience' },
+            { value: '15+', label: 'Large scale AI programs' },
+            { value: '50+', label: 'Specific Problem Solving' },
+            { value: '9+',  label: 'Sectors' },
+          ].map(s => (
+            <div
+              key={s.label}
+              className="service-card rounded-2xl p-6 text-center border-2 border-gold-500/60 bg-gradient-to-br from-gold-500/12 to-transparent ring-1 ring-gold-400/30 shadow-[0_0_22px_rgba(201,168,76,0.35),inset_0_0_14px_rgba(201,168,76,0.18)] hover:border-gold-400 hover:shadow-[0_0_40px_rgba(201,168,76,0.55),inset_0_0_18px_rgba(201,168,76,0.28)] transition-all duration-300"
+            >
+              <div className="font-[family-name:var(--font-playfair)] text-4xl font-bold gold-shimmer stat-number mb-2">
+                {s.value}
+              </div>
+              <div className="text-navy-600/70 text-base font-semibold">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Our Story — typewriter ───────────────────────────── */
+type StorySegment = { t: string; hl?: boolean };
+
+function Typewriter({ segments, start, speed = 24 }: { segments: StorySegment[]; start: boolean; speed?: number }) {
+  const full = segments.reduce((n, s) => n + s.t.length, 0);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!start || count >= full) return;
+    const id = setTimeout(() => setCount((c) => c + 1), speed);
+    return () => clearTimeout(id);
+  }, [start, count, full, speed]);
+
+  const done = start && count >= full;
+
+  let remaining = count;
+  const parts = segments.map((seg, i) => {
+    const shown = Math.max(0, Math.min(seg.t.length, remaining));
+    remaining -= seg.t.length;
+    const txt = seg.t.slice(0, shown);
+    if (!txt) return null;
+    return seg.hl ? (
+      <span key={i} className="font-semibold text-gold-600">{txt}</span>
+    ) : (
+      <span key={i}>{txt}</span>
+    );
+  });
+
+  return (
+    <span className="whitespace-pre-wrap">
+      {parts}
+      <span
+        className={`inline-block w-[3px] h-[1.05em] translate-y-[0.18em] ml-1 bg-gold-500 ${done ? 'animate-pulse' : ''}`}
+      />
+    </span>
+  );
+}
+
+function OurStory() {
+  const [started, setStarted] = useState(false);
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const story: StorySegment[] = [
+    { t: 'For more than ' },
+    { t: '21 years', hl: true },
+    { t: ', we worked inside the enterprise — and we watched closely where ' },
+    { t: 'AI breaks', hl: true },
+    { t: '.\n\n' },
+    { t: 'We saw the pilots that never reached production. The insights that never turned into action. The quiet bottlenecks that hold a business back from growing.\n\n' },
+    { t: 'Illuminati Consulting', hl: true },
+    { t: ' was formed to close that gap — to turn AI ambiguity into measurable, lasting advantage.' },
+  ];
+
+  return (
+    <section id="our-story" ref={ref} className="py-16 bg-white relative overflow-hidden border-t border-gold-500/10">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(201,168,76,0.06)_0%,transparent_60%)]" />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-8">
+          <span className="text-gold-500 text-sm font-bold tracking-[0.25em] uppercase">Our Story</span>
+          <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-800">
+            How Illuminati Was Formed
+          </h2>
+          <div className="divider-gold mt-4" />
+        </div>
+        <div className="min-h-[12rem] sm:min-h-[10rem]">
+          <p className="font-[family-name:var(--font-ibm-plex-serif)] text-lg sm:text-xl leading-relaxed text-navy-700/90 text-center sm:text-left">
+            <Typewriter segments={story} start={started} />
+           </p>
         </div>
       </div>
     </section>
@@ -96,6 +202,7 @@ function WhoWeAre() {
 const TEAM = [
   {
     initials: 'MS',
+    photo: '/moumita.png',
     name: 'Moumita Sarker',
     title: 'Founder & CEO',
     bio: [
@@ -109,6 +216,7 @@ const TEAM = [
   },
   {
     initials: 'KA',
+    photo: '/kaushik.png',
     name: 'Kaushik Agate',
     title: 'Business Lead',
     bio: [
@@ -121,32 +229,50 @@ const TEAM = [
     avatarBg: 'from-teal-600 to-emerald-700',
   },
   {
-    initials: 'BA',
-    name: 'Business Analyst & Developer',
-    title: 'Tech & Delivery',
+    initials: 'AM',
+    photo: '',
+    name: 'Ayesha Modak',
+    title: 'Business Analyst',
     bio: [
-      'Full-stack AI delivery — bridging business analysis, solution design, and technical implementation.',
-      'Experienced across enterprise AI deployments, rapid prototyping, and production engineering.',
-      'Hands-on across cloud platforms, ML pipelines, and Agentic AI architectures.',
+      'Translates ambiguous business problems into clear, structured AI requirements and delivery roadmaps.',
+      'Bridges stakeholders and delivery teams — keeping every build anchored to measurable business outcomes.',
+      'Experienced across discovery workshops, process mapping, and data-driven decision support.',
     ],
     gradient: 'from-amber-500/15 to-yellow-500/8',
     border: 'border-amber-400/20',
     avatarBg: 'from-amber-500 to-yellow-600',
   },
+  {
+    initials: 'MA',
+    photo: '',
+    name: 'Manish Apte',
+    title: 'Solution Architect',
+    bio: [
+      'Designs robust, scalable AI architectures spanning data pipelines, ML systems, and Agentic AI.',
+      'Owns end-to-end technical delivery — from solution blueprints to production-grade deployment.',
+      'Hands-on across cloud platforms, MLOps, and modern GenAI tooling.',
+    ],
+    gradient: 'from-purple-500/15 to-fuchsia-500/8',
+    border: 'border-purple-400/20',
+    avatarBg: 'from-purple-600 to-fuchsia-700',
+  },
 ];
 
-function MeetOurTeam() {
-  const [current, setCurrent] = useState(0);
-  const n = TEAM.length;
+const PER_PAGE = 2;
 
-  const visibleIdx = [current, (current + 1) % n];
+function MeetOurTeam() {
+  const [page, setPage] = useState(0);
+  const pageCount = Math.ceil(TEAM.length / PER_PAGE);
+
+  // non-overlapping pages of two: [0,1] then [2,3], …
+  const visibleIdx = Array.from({ length: PER_PAGE }, (_, i) => page * PER_PAGE + i).filter((i) => i < TEAM.length);
 
   return (
     <section id="meet-our-team" className="py-10 bg-white">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader tag="Our People" title="Meet Our Team" />
 
-        <div key={current} className="page-fade-in">
+        <div key={page} className="page-fade-in">
           <div className="grid md:grid-cols-2 gap-8">
             {visibleIdx.map((idx) => {
               const member = TEAM[idx];
@@ -156,11 +282,21 @@ function MeetOurTeam() {
                   className={`service-card rounded-3xl p-8 bg-gradient-to-br ${member.gradient} border ${member.border} shadow-sm hover:shadow-lg transition-all duration-300`}
                 >
                   <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${member.avatarBg} border-2 border-gold-500/30 flex items-center justify-center flex-shrink-0 shadow-md`}>
-                      <span className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white select-none">
-                        {member.initials}
-                      </span>
-                    </div>
+                    {member.photo ? (
+                      <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-gold-500/40 flex-shrink-0 shadow-md">
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    ) : (
+                      <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${member.avatarBg} border-2 border-gold-500/30 flex items-center justify-center flex-shrink-0 shadow-md`}>
+                        <span className="font-[family-name:var(--font-playfair)] text-xl font-bold text-white select-none">
+                          {member.initials}
+                        </span>
+                      </div>
+                    )}
                     <div>
                       <h3 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-navy-800">
                         {member.name}
@@ -185,88 +321,20 @@ function MeetOurTeam() {
         {/* Carousel controls */}
         <div className="flex items-center justify-center gap-5 mt-10">
           <div className="flex gap-2">
-            {TEAM.map((_, i) => (
+            {Array.from({ length: pageCount }, (_, i) => (
               <button
                 key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'bg-gold-500 w-7' : 'bg-navy-200 w-2 hover:bg-gold-400'}`}
+                onClick={() => setPage(i)}
+                className={`h-2 rounded-full transition-all duration-300 ${i === page ? 'bg-gold-500 w-7' : 'bg-navy-200 w-2 hover:bg-gold-400'}`}
               />
             ))}
           </div>
           <button
-            onClick={() => setCurrent(c => (c + 1) % n)}
+            onClick={() => setPage(p => (p + 1) % pageCount)}
             className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold-500/30 text-gold-600 hover:bg-gold-500/10 hover:border-gold-500/60 transition-all duration-200 text-sm font-semibold"
           >
             Next <ChevronRight size={16} />
           </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TechToolkits() {
-  const tech = [
-    {
-      cat: 'Foundation Models',
-      emoji: '🧠',
-      items: ['OpenAI GPT-4o', 'Claude 3.5', 'Gemini 1.5', 'Llama 3', 'Mistral'],
-    },
-    {
-      cat: 'Agentic Frameworks',
-      emoji: '🤖',
-      items: ['LangGraph', 'LangChain', 'CrewAI', 'LlamaIndex Agents', 'n8n'],
-    },
-    {
-      cat: 'RAG & Knowledge',
-      emoji: '🔍',
-      items: ['Pinecone', 'pgvector', 'Chroma'],
-    },
-    {
-      cat: 'ML & Data',
-      emoji: '📊',
-      items: ['PyTorch', 'scikit-learn', 'Databricks'],
-    },
-    {
-      cat: 'Cloud & Infrastructure',
-      emoji: '☁️',
-      items: ['Azure AI', 'MLflow'],
-    },
-    {
-      cat: 'Agentic Storefront',
-      emoji: '⚡',
-      items: ['Pre-built POC Kits', 'API-ready Prototypes', 'Domain-tuned Agents'],
-    },
-  ];
-
-  return (
-    <section id="tech" className="py-10 bg-cream-50">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader tag="Tech & Toolkits" title="The Stack We Build With" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tech.map(t => (
-            <div
-              key={t.cat}
-              className="bg-white rounded-2xl p-6 border border-gold-500/15 shadow-sm hover:shadow-lg hover:border-gold-500/40 hover:-translate-y-1 transition-all duration-300 group"
-            >
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-xl group-hover:bg-gold-500/20 transition-colors">
-                  {t.emoji}
-                </div>
-                <h3 className="text-base font-bold text-navy-800 tracking-wide">{t.cat}</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {t.items.map(item => (
-                  <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-800/5 text-navy-700 border border-navy-200/60 hover:border-gold-500/40 hover:bg-gold-500/5 hover:text-navy-900 transition-all duration-200"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -297,11 +365,11 @@ export default function HomePage() {
   return (
     <div className="page-fade-in">
       <WhoWeAre />
+      <OurStory />
       <div id="why-us">
         <WhySuited />
       </div>
       <MeetOurTeam />
-      <TechToolkits />
       <CTABanner />
     </div>
   );

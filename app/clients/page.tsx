@@ -28,16 +28,6 @@ const LEADERS = [
     context: 'A pre-launch AI model was found to have 34% biased training data during our audit — a finding that could have triggered regulatory sanctions. We fixed the pipeline and relaunched successfully.',
     outcome: '$2M risk avoided',
   },
-  {
-    initials: 'CEO',
-    name: 'Group Chief Executive Officer',
-    designation: 'Mid-Market Retail Chain',
-    sector: 'Retail & Consumer',
-    gradient: 'from-amber-600 to-yellow-700',
-    quote: 'The CXO coaching programme transformed how our entire C-suite thinks about AI investment decisions. Worth every penny and more.',
-    context: 'A 3,000-person retailer was struggling with AI investment governance. Our 12-week CXO coaching programme resulted in a clear AI investment framework and an approved pipeline of 6 AI initiatives.',
-    outcome: 'C-suite AI fluency',
-  },
 ];
 
 export default function LeadershipSpeaksPage() {
@@ -47,65 +37,51 @@ export default function LeadershipSpeaksPage() {
       <section className="py-10 bg-cream-50 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(201,168,76,0.06)_0%,transparent_65%)]" />
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <span className="text-gold-600 text-xs font-bold tracking-[0.25em] uppercase">Leadership Speaks</span>
-          <h1 className="mt-4 font-[family-name:var(--font-playfair)] text-4xl sm:text-5xl font-bold text-navy-900 leading-tight">
+          <h1 className="font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
             Words from the Leaders We&apos;ve Served
           </h1>
-          <div className="divider-gold mt-5 mb-6" />
-          <p className="text-navy-600/70 max-w-xl mx-auto text-lg">
-            Real outcomes, real words — from C-suite executives who have worked with us on their most strategic AI initiatives.
-          </p>
+          <div className="divider-gold mt-5" />
         </div>
       </section>
 
       {/* Leadership cards */}
       <section className="py-8 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
           {LEADERS.map((leader) => (
             <div
               key={leader.initials}
-              className="bg-white rounded-3xl border border-gold-500/15 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+              className="bg-gradient-to-br from-gold-500/8 to-navy-500/5 rounded-3xl border border-gold-500/20 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 p-7 sm:p-8 flex flex-col"
             >
-              <div className="grid lg:grid-cols-[280px_1fr] gap-0">
-
-                {/* Left: avatar + identity */}
-                <div className={`bg-gradient-to-br ${leader.gradient} p-8 flex flex-col items-center justify-center text-center gap-5`}>
-                  {/* Avatar */}
-                  <div className="w-24 h-24 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center shadow-lg">
-                    <span className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-white select-none">
-                      {leader.initials}
-                    </span>
-                  </div>
-
-                  <div>
-                    <div className="text-white font-[family-name:var(--font-playfair)] text-base font-bold leading-tight mb-1">
-                      {leader.name}
-                    </div>
-                    <div className="text-white/70 text-xs font-medium mb-2">
-                      {leader.designation}
-                    </div>
-                    <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-white/15 border border-white/25 text-white/80">
-                      {leader.sector}
-                    </span>
-                  </div>
-
-                  <div className="w-full pt-4 border-t border-white/15">
-                    <div className="text-white/60 text-[10px] font-bold tracking-widest uppercase mb-1">Outcome</div>
-                    <div className="text-white font-semibold text-sm">{leader.outcome}</div>
-                  </div>
+              {/* Header: avatar top-left + identity */}
+              <div className="flex items-center gap-4 mb-5">
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${leader.gradient} border-2 border-gold-500/20 flex items-center justify-center shadow-md flex-shrink-0`}>
+                  <span className="font-[family-name:var(--font-playfair)] text-lg font-bold text-white select-none">
+                    {leader.initials}
+                  </span>
                 </div>
-
-                {/* Right: quote + context */}
-                <div className="p-8 lg:p-10 flex flex-col justify-center">
-                  <Quote className="w-8 h-8 text-gold-400/40 mb-4" />
-                  <blockquote className="font-[family-name:var(--font-playfair)] text-xl sm:text-2xl font-medium text-navy-800 leading-relaxed mb-8">
-                    &ldquo;{leader.quote}&rdquo;
-                  </blockquote>
-                  <div className="p-5 rounded-2xl bg-gold-500/5 border border-gold-500/15">
-                    <div className="text-[10px] font-bold tracking-widest uppercase text-gold-600/70 mb-2">The Context</div>
-                    <p className="text-navy-600/70 text-[15px] leading-relaxed">{leader.context}</p>
+                <div>
+                  <div className="text-navy-800 font-[family-name:var(--font-playfair)] text-lg font-bold leading-tight">
+                    {leader.name}
                   </div>
+                  <div className="text-navy-600/70 text-sm font-medium">
+                    {leader.designation}
+                  </div>
+                  <span className="text-gold-600 text-xs font-semibold tracking-wide uppercase">
+                    {leader.sector}
+                  </span>
                 </div>
+              </div>
+
+              {/* Quote */}
+              <Quote className="w-7 h-7 text-gold-400/40 mb-3" />
+              <blockquote className="font-[family-name:var(--font-playfair)] text-lg sm:text-xl font-medium text-navy-800 leading-relaxed mb-6 flex-1">
+                &ldquo;{leader.quote}&rdquo;
+              </blockquote>
+
+              {/* Outcome */}
+              <div className="flex items-center gap-2 pt-4 border-t border-gold-500/15">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-gold-600/70">Outcome</span>
+                <span className="text-navy-800 font-semibold text-sm">{leader.outcome}</span>
               </div>
             </div>
           ))}
