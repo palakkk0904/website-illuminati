@@ -1,7 +1,5 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // Where the "new interest" notifications are delivered.
 // NOTE: In Resend test mode (no verified domain) you can ONLY deliver to your own
 // Resend account email. Once you verify illuminaticonsulting.ai at resend.com/domains,
@@ -28,6 +26,15 @@ export async function POST(request: Request) {
 
   const fullName = `${firstName} ${lastName}`;
   const emailText = `${fullName}, ${email} has raised interest in us on our website. Get back to them.`;
+
+  // Instantiate the client lazily so a missing key never breaks the build —
+  // only requests fail (with a clear message) until RESEND_API_KEY is set.
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('RESEND_API_KEY is not set — cannot send notification email.');
+    return Response.json({ error: 'Email service is not configured' }, { status: 503 });
+  }
+  const resend = new Resend(apiKey);
 
   try {
     const { error } = await resend.emails.send({
