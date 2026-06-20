@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter, IBM_Plex_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Inter, IBM_Plex_Serif, IBM_Plex_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ConditionalShell from "@/components/ConditionalShell";
 
@@ -21,6 +21,14 @@ const ibmPlexSerif = IBM_Plex_Serif({
   variable: "--font-ibm-plex-serif",
   subsets: ["latin"],
   weight: ["600"],
+  display: "swap",
+});
+
+// Brand wordmark font — "Illuminati Consulting" everywhere uses IBM Plex Sans (semibold)
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
+  subsets: ["latin"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -69,7 +77,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${ibmPlexSerif.variable} ${plusJakarta.variable} h-full`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} ${ibmPlexSerif.variable} ${ibmPlexSans.variable} ${plusJakarta.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased bg-cream-50 text-navy-800">
         <ConditionalShell>{children}</ConditionalShell>
       </body>

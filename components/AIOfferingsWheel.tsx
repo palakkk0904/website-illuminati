@@ -86,7 +86,7 @@ export default function AIOfferingsWheel() {
   const each = 360 / n;
 
   return (
-    <section id="offerings" className="pt-1 pb-10 bg-white">
+    <section id="offerings" className="pt-0 pb-10 bg-white">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="text-center mb-2">
@@ -110,8 +110,8 @@ export default function AIOfferingsWheel() {
                   <stop offset="100%" stopColor="#C49528" />
                 </linearGradient>
                 <linearGradient id="wheelNavy" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#16294A" />
-                  <stop offset="100%" stopColor="#0A1830" />
+                  <stop offset="0%" stopColor="#2A2A2A" />
+                  <stop offset="100%" stopColor="#000000" />
                 </linearGradient>
               </defs>
 

@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import WhySuited from '@/components/WhySuited';
-import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
 
 function SectionHeader({ tag, title }: { tag: string; title: string }) {
   return (
@@ -109,97 +109,19 @@ function WhoWeAre() {
   );
 }
 
-/* ── Our Story — typewriter ───────────────────────────── */
-type StorySegment = { t: string; hl?: boolean };
+type TeamMember = {
+  initials: string;
+  photo: string;
+  name: string;
+  title: string;
+  bio: string[];
+  gradient: string;
+  border: string;
+  avatarBg: string;
+  imgClass?: string;
+};
 
-function Typewriter({ segments, start, speed = 24 }: { segments: StorySegment[]; start: boolean; speed?: number }) {
-  const full = segments.reduce((n, s) => n + s.t.length, 0);
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!start || count >= full) return;
-    const id = setTimeout(() => setCount((c) => c + 1), speed);
-    return () => clearTimeout(id);
-  }, [start, count, full, speed]);
-
-  const done = start && count >= full;
-
-  let remaining = count;
-  const parts = segments.map((seg, i) => {
-    const shown = Math.max(0, Math.min(seg.t.length, remaining));
-    remaining -= seg.t.length;
-    const txt = seg.t.slice(0, shown);
-    if (!txt) return null;
-    return seg.hl ? (
-      <span key={i} className="font-semibold text-gold-600">{txt}</span>
-    ) : (
-      <span key={i}>{txt}</span>
-    );
-  });
-
-  return (
-    <span className="whitespace-pre-wrap">
-      {parts}
-      <span
-        className={`inline-block w-[3px] h-[1.05em] translate-y-[0.18em] ml-1 bg-gold-500 ${done ? 'animate-pulse' : ''}`}
-      />
-    </span>
-  );
-}
-
-function OurStory() {
-  const [started, setStarted] = useState(false);
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStarted(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  const story: StorySegment[] = [
-    { t: 'For more than ' },
-    { t: '21 years', hl: true },
-    { t: ', we worked inside the enterprise — and we watched closely where ' },
-    { t: 'AI breaks', hl: true },
-    { t: '.\n\n' },
-    { t: 'We saw the pilots that never reached production. The insights that never turned into action. The quiet bottlenecks that hold a business back from growing.\n\n' },
-    { t: 'Illuminati Consulting', hl: true },
-    { t: ' was formed to close that gap — to turn AI ambiguity into measurable, lasting advantage.' },
-  ];
-
-  return (
-    <section id="our-story" ref={ref} className="py-16 bg-white relative overflow-hidden border-t border-gold-500/10">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(201,168,76,0.06)_0%,transparent_60%)]" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-8">
-          <span className="text-gold-500 text-sm font-bold tracking-[0.25em] uppercase">Our Story</span>
-          <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-navy-800">
-            How Illuminati Was Formed
-          </h2>
-          <div className="divider-gold mt-4" />
-        </div>
-        <div className="min-h-[12rem] sm:min-h-[10rem]">
-          <p className="font-[family-name:var(--font-ibm-plex-serif)] text-lg sm:text-xl leading-relaxed text-navy-700/90 text-center sm:text-left">
-            <Typewriter segments={story} start={started} />
-           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const TEAM = [
+const TEAM: TeamMember[] = [
   {
     initials: 'MS',
     photo: '/moumita.png',
@@ -218,7 +140,7 @@ const TEAM = [
     initials: 'KA',
     photo: '/kaushik.png',
     name: 'Kaushik Agate',
-    title: 'Business Lead',
+    title: 'Business Head',
     bio: [
       '10+ years across Data & Analytics — spanning the full AI lifecycle from problem framing to production deployment.',
       'Specialises in AI Solution Design: translating complex business problems into robust, scalable AI architectures.',
@@ -230,31 +152,62 @@ const TEAM = [
   },
   {
     initials: 'AM',
-    photo: '',
+    photo: '/ayesha.png',
     name: 'Ayesha Modak',
     title: 'Business Analyst',
+    imgClass: 'object-top scale-110 -translate-y-1',
     bio: [
-      'Translates ambiguous business problems into clear, structured AI requirements and delivery roadmaps.',
-      'Bridges stakeholders and delivery teams — keeping every build anchored to measurable business outcomes.',
-      'Experienced across discovery workshops, process mapping, and data-driven decision support.',
+      'Draws on a multidisciplinary background spanning marketing, customer engagement, and business analysis',
+      'Brings a balanced perspective that combines creative thinking with structured problem-solving',
+      'Applies a practical lens to how strategy is translated into measurable business outcomes',
     ],
     gradient: 'from-amber-500/15 to-yellow-500/8',
     border: 'border-amber-400/20',
     avatarBg: 'from-amber-500 to-yellow-600',
   },
   {
-    initials: 'MA',
-    photo: '',
-    name: 'Manish Apte',
-    title: 'Solution Architect',
+    initials: 'MB',
+    photo: '/mirza.png',
+    name: 'Mirza Mohan Bethune',
+    title: 'Admin and Ops',
     bio: [
-      'Designs robust, scalable AI architectures spanning data pipelines, ML systems, and Agentic AI.',
-      'Owns end-to-end technical delivery — from solution blueprints to production-grade deployment.',
-      'Hands-on across cloud platforms, MLOps, and modern GenAI tooling.',
+      '4+ years of experience in Operations, Administration, Compliance, and HR.',
+      'TISS, Hyderabad graduate with professional experience across government, non-profit, and startup sectors.',
+      'Passionate about building efficient public processes, supporting public operations, and enabling organizational growth along with a proven track record of supporting government projects, and driving operational excellence in fast-paced and mission-driven environments.',
     ],
     gradient: 'from-purple-500/15 to-fuchsia-500/8',
     border: 'border-purple-400/20',
     avatarBg: 'from-purple-600 to-fuchsia-700',
+  },
+  {
+    initials: 'PM',
+    photo: '/palak.png',
+    name: 'Palak Makwana',
+    title: 'AI Engineer',
+    bio: [
+      '2+ years of experience in AI Engineering — building scalable AI and Full-Stack solutions from development to deployment.',
+      'Specializes in Generative AI, LLMs, and Full-Stack Development, creating intelligent, production-ready applications.',
+      'Hands-on experience across the AI lifecycle — from model development and API integration to cloud deployment.',
+      'Passionate about solving real-world business challenges with scalable, efficient, and innovative AI solutions.',
+    ],
+    gradient: 'from-rose-500/15 to-pink-500/8',
+    border: 'border-rose-400/20',
+    avatarBg: 'from-rose-600 to-pink-700',
+  },
+  {
+    initials: 'TS',
+    photo: '/tarun.png',
+    name: 'Tarun Sahu',
+    title: 'Sr. LLM',
+    bio: [
+      '6+ years of experience across Data Science, Machine Learning, and Agentic AI.',
+      'Specializes in Agentic AI, Enterprise Copilots, Text-to-SQL, and Multi-Agent Solution Architecture.',
+      'Proven track record of delivering scalable AI solutions across Manufacturing, Financial Services and Retail domains.',
+      'Experienced in translating business requirements into production-ready AI platforms on Azure and AWS.',
+    ],
+    gradient: 'from-cyan-500/15 to-sky-500/8',
+    border: 'border-cyan-400/20',
+    avatarBg: 'from-cyan-600 to-sky-700',
   },
 ];
 
@@ -287,7 +240,7 @@ function MeetOurTeam() {
                         <img
                           src={member.photo}
                           alt={member.name}
-                          className="w-full h-full object-cover object-top"
+                          className={`w-full h-full object-cover ${member.imgClass ?? 'object-top'}`}
                         />
                       </div>
                     ) : (
@@ -320,20 +273,31 @@ function MeetOurTeam() {
 
         {/* Carousel controls */}
         <div className="flex items-center justify-center gap-5 mt-10">
+          <button
+            onClick={() => setPage((p) => (p - 1 + pageCount) % pageCount)}
+            aria-label="Previous"
+            className="w-10 h-10 rounded-full border border-gold-500/30 text-gold-600 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/60 transition-all"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
           <div className="flex gap-2">
             {Array.from({ length: pageCount }, (_, i) => (
               <button
                 key={i}
                 onClick={() => setPage(i)}
+                aria-label={`Go to page ${i + 1}`}
                 className={`h-2 rounded-full transition-all duration-300 ${i === page ? 'bg-gold-500 w-7' : 'bg-navy-200 w-2 hover:bg-gold-400'}`}
               />
             ))}
           </div>
+
           <button
-            onClick={() => setPage(p => (p + 1) % pageCount)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-gold-500/30 text-gold-600 hover:bg-gold-500/10 hover:border-gold-500/60 transition-all duration-200 text-sm font-semibold"
+            onClick={() => setPage((p) => (p + 1) % pageCount)}
+            aria-label="Next"
+            className="w-10 h-10 rounded-full border border-gold-500/30 text-gold-600 flex items-center justify-center hover:bg-gold-500/10 hover:border-gold-500/60 transition-all"
           >
-            Next <ChevronRight size={16} />
+            <ChevronRight size={18} />
           </button>
         </div>
       </div>
@@ -365,7 +329,6 @@ export default function HomePage() {
   return (
     <div className="page-fade-in">
       <WhoWeAre />
-      <OurStory />
       <div id="why-us">
         <WhySuited />
       </div>

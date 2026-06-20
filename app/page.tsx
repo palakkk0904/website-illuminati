@@ -64,7 +64,7 @@ function MobileHero() {
         />
       </div>
 
-      <h1 className="font-[family-name:var(--font-playfair)] font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.9rem, 8vw, 2.6rem)' }}>
+      <h1 className="font-[family-name:var(--font-ibm-plex-sans)] font-semibold text-white leading-tight" style={{ fontSize: 'clamp(1.9rem, 8vw, 2.6rem)' }}>
         Illuminati Consulting
       </h1>
 
@@ -78,18 +78,12 @@ function MobileHero() {
         A lot to solve? Let Illuminati&apos;s light turn your business problems into best-fit AI solutions.
       </p>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-xs">
+      <div className="flex flex-col items-center gap-3 w-full max-w-xs">
         <Link
-          href="/services"
+          href="/home#who-we-are"
           className="btn-gold w-full px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2"
         >
-          Explore Services <ArrowRight size={15} />
-        </Link>
-        <Link
-          href="/home"
-          className="w-full px-7 py-3 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2 border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 transition-colors"
-        >
-          About Us
+          Explore Here <ArrowRight size={15} />
         </Link>
       </div>
     </div>

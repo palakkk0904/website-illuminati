@@ -760,7 +760,7 @@ export default function HeroPuzzle() {
             key="final" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: 'easeOut' }}
             className="absolute text-center" style={{ left: 0, right: 0, top: '60%', zIndex: 8 }}
           >
-            <h2 className="font-[family-name:var(--font-playfair)] font-bold tracking-wide" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.8rem)', color: '#e8cf8a' }}>
+            <h2 className="font-[family-name:var(--font-ibm-plex-sans)] font-semibold tracking-wide" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.8rem)', color: '#e8cf8a' }}>
               Illuminati Consulting
             </h2>
             <div className="mx-auto mt-3 mb-3" style={{ width: 180, height: 1, background: 'linear-gradient(90deg, transparent, rgba(232,207,138,0.8), transparent)' }} />

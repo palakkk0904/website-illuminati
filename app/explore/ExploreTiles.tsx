@@ -3,51 +3,46 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-type Tile = { client: string; topic: string; icon: string; tag: string; description: string; outcome: string };
+type Tile = { client: string; topic: string; icon: string; tag: string; description: string };
 
 const DERIVED_VALUE: Tile[] = [
-  { client: 'Global Logistics Enterprise',   topic: 'Optimisation',                        icon: '🚢', tag: 'ML · Optimisation',    description: 'Route and load optimisation across the logistics network to cut idle miles and turnaround time.', outcome: '18% lower operating cost' },
-  { client: 'Leading Retail Chain',          topic: 'Pricing & Promo',                     icon: '🏷️', tag: 'ML & Analytics',       description: 'Dynamic price and promotion engine balancing margin and volume across SKUs and regions.',        outcome: '12% margin uplift' },
-  { client: 'Consumer Electronics Retailer', topic: 'Forecasting',                         icon: '📈', tag: 'ML · Forecasting',     description: 'Demand forecasting blending seasonality, footfall, and macro signals for sharper planning.',      outcome: '30% lower forecast error' },
-  { client: 'Leading Auto Manufacturer',     topic: 'Dealer Performance Planning',         icon: '🏍️', tag: 'ML & Analytics',       description: 'Dealer scorecards and target-setting models to lift under-performing outlets.',                   outcome: '15% dealer throughput gain' },
-  { client: 'Global FMCG Brand',             topic: 'Sales Planning',                      icon: '🍪', tag: 'ML & Analytics',       description: 'Bottom-up sales planning with territory-level signals and automated rollups.',                    outcome: '25% faster planning cycle' },
-  { client: 'Industrial Equipment Leader',   topic: 'Call Center',                         icon: '📞', tag: 'Gen AI · Voice',       description: 'Gen AI voice assistant handling routine queries and summarising calls for agents.',              outcome: '40% deflection rate' },
-  { client: 'E-Commerce Retailer',           topic: 'E-Commerce Agent',                    icon: '🛒', tag: 'Agentic AI',           description: 'Autonomous shopping agent guiding discovery, comparison, and checkout end to end.',               outcome: '2.3x conversion lift' },
-  { client: 'Leading Private Bank',          topic: 'Next Best Action (Balance Build-Up)', icon: '🏦', tag: 'ML · Recommendation',  description: 'Propensity-driven next-best-action engine nudging customers toward balance build-up.',            outcome: '20% balance growth' },
+  { client: 'Leading Integrated Logistics & Shipping Company', topic: 'AI-Powered Container Network Optimization',   icon: '🚢', tag: 'Machine Learning',                description: 'Optimized container allocation and movement across the network, improving asset utilization and operational efficiency.' },
+  { client: 'Leading Quick Service Restaurant Chain',          topic: 'Intelligent Pricing & Promotion Optimization', icon: '🍔', tag: 'Machine Learning',                description: 'Identified optimal pricing and promotional strategies, enhancing revenue realization and campaign effectiveness.' },
+  { client: 'Major Indian Consumer Electronics Retailer',      topic: 'Demand-Driven Order Forecasting',              icon: '📱', tag: 'Machine Learning',                description: 'Improved inventory planning through demand forecasting, reducing stock-outs and excess inventory.' },
+  { client: 'Leading Indian Automotive Manufacturer',          topic: 'Dealer Performance Intelligence & Action Planning', icon: '🚗', tag: 'Machine Learning',           description: 'Developed a dealer performance framework and recommended targeted actions to improve productivity and commercial outcomes.' },
+  { client: 'Leading Indian FMCG Company',                     topic: 'AI-Enabled Sales Planning & Decision Support', icon: '🧴', tag: 'Machine Learning + Generative AI', description: 'Enabled sales planning with predictive insights and AI-assisted decision support, supporting more agile commercial execution.' },
+  { client: 'Leading Concrete Equipment Manufacturer',         topic: 'Agentic Contact Center Operations',            icon: '📞', tag: 'Agentic AI',                      description: 'Deployed AI agents to support service workflows and customer interactions, improving responsiveness and operational scalability.' },
+  { client: 'Leading Hospitality Company',                     topic: 'Autonomous E-Commerce Operations Agent',       icon: '🛒', tag: 'Agentic AI',                      description: 'Streamlined e-commerce operations through AI-driven task execution and workflow orchestration, reducing manual effort.' },
+  { client: 'Leading Private Sector Bank',                     topic: 'Next Best Action for Balance Growth',          icon: '🏦', tag: 'Machine Learning',                description: 'Delivered personalized customer action recommendations that supported account engagement and balance growth.' },
 ];
 
 const CAPABILITY: Tile[] = [
-  { client: 'Global FMCG Leader',          topic: 'Agentic CoE Setup',                  icon: '🥣', tag: 'Agentic AI',     description: 'Stood up an Agentic AI Centre of Excellence — operating model, tooling, and talent.',     outcome: 'CoE live in 8 weeks' },
-  { client: 'Enterprise Technology Firm',  topic: 'AgentOps Setup',                     icon: '🦢', tag: 'AgentOps',       description: 'End-to-end AgentOps stack for deploying, monitoring, and governing AI agents at scale.',  outcome: 'Full agent observability' },
-  { client: 'Leading Private Bank',        topic: 'Agentic & GenAI Governance Design',  icon: '🏦', tag: 'AI Governance',  description: 'Governance framework for safe, compliant rollout of agentic and Gen AI systems.',         outcome: 'Audit-ready by design' },
-  { client: 'Industrial Equipment Leader', topic: 'AI Strategy',                        icon: '🎯', tag: 'AI Strategy',    description: 'Enterprise AI strategy and roadmap prioritising high-value, feasible use cases.',         outcome: '3-year AI roadmap' },
+  { client: 'Global Food & FMCG Leader',          topic: 'Agentic AI Center of Excellence Setup',     icon: '🏛️', tag: 'Agentic AI',                  description: 'Established governance, operating models, and capabilities required to scale agentic AI adoption across the enterprise.' },
+  { client: 'Major Insurance Provider',           topic: 'AgentOps Operating Model Implementation',   icon: '🛡️', tag: 'Agentic AI',                  description: 'Implemented operational frameworks for monitoring, governance, and lifecycle management of AI agents at scale.' },
+  { client: 'Leading Private Sector Bank',        topic: 'Agentic AI & Generative AI Governance Framework', icon: '⚖️', tag: 'Generative AI + Agentic AI', description: 'Delivered personalized customer action recommendations that supported account engagement and balance growth across the portfolio.' },
+  { client: 'Leading Heavy Equipment Manufacturer', topic: 'Enterprise AI Strategy & Use Case Roadmap', icon: '🎯', tag: 'AI Strategy',                description: 'Defined a prioritized AI opportunity portfolio and transformation roadmap aligned with business objectives and value realization.' },
 ];
 
 function TileCard({ tile }: { tile: Tile }) {
   return (
     <div className="service-card rounded-2xl p-6 flex flex-col gap-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 border border-gold-500/15 hover:border-gold-500/35 h-full">
-      <div className="flex items-center justify-between">
-        <div className="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-2xl">
+      <div className="flex items-start justify-between gap-2">
+        <div className="w-12 h-12 flex-shrink-0 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-2xl">
           <span style={{ filter: 'grayscale(1)' }}>{tile.icon}</span>
         </div>
-        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-gold-500/10 border border-gold-500/20 text-gold-600">
+        <span className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase text-right leading-snug bg-gold-500/10 border border-gold-500/20 text-gold-600">
           {tile.tag}
         </span>
       </div>
 
       <div>
+        <p className="text-[11px] font-bold tracking-widest uppercase text-navy-500/60 mb-1">{tile.client}</p>
         <h3 className="font-[family-name:var(--font-playfair)] text-lg font-bold text-navy-800 leading-tight">
-          {tile.client}
+          {tile.topic}
         </h3>
-        <p className="text-sm font-semibold text-navy-600/75 mt-0.5">{tile.topic}</p>
       </div>
 
       <p className="text-[13px] leading-relaxed text-navy-600/70 flex-1">{tile.description}</p>
-
-      <div className="p-3 rounded-xl border border-gold-500/20 bg-gold-500/[0.06]">
-        <p className="text-[10px] font-bold tracking-widest uppercase text-gold-600/70 mb-0.5">Outcome</p>
-        <p className="text-sm font-semibold text-gold-700">{tile.outcome}</p>
-      </div>
     </div>
   );
 }

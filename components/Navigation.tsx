@@ -27,7 +27,7 @@ const NAV_LINKS: { label: string; href: string; disabled?: boolean }[] = [
   { label: 'About Us',                 href: '/home'     },
   { label: 'Our Services & Offerings', href: '/services' },
   { label: 'Explore Hub',              href: '/explore'  },
-  { label: 'Leadership Speaks',        href: '/clients'  },
+  { label: 'Leadership Speaks',        href: '/clients', disabled: true },
   { label: 'Partners & Advisors',      href: '/partners', disabled: true },
   { label: 'Careers',                  href: '/careers'  },
   { label: 'Contact Us',               href: '/contact'  },
@@ -95,10 +95,10 @@ export default function Navigation() {
                   aria-label="Illuminati Consulting — replay intro animation">
               <img src="/logowhite.png" alt="Illuminati Consulting" className="w-9 h-9 object-contain" />
               <div className="flex flex-col leading-none">
-                <span className="text-sm font-semibold tracking-wide font-[family-name:var(--font-ibm-plex-serif)] text-white">
+                <span className="text-sm font-semibold tracking-wide font-[family-name:var(--font-ibm-plex-sans)] text-white">
                   Illuminati
                 </span>
-                <span className="text-[10px] font-semibold tracking-[0.15em] uppercase font-[family-name:var(--font-ibm-plex-serif)] text-gold-400">
+                <span className="text-[10px] font-semibold tracking-[0.15em] uppercase font-[family-name:var(--font-ibm-plex-sans)] text-gold-400">
                   Consulting
                 </span>
               </div>
@@ -201,7 +201,7 @@ export default function Navigation() {
           mobileOpen ? 'translate-x-0' : 'translate-x-full'].join(' ')}
              aria-label="Mobile navigation">
           <div className="flex items-center justify-between px-6 py-5 border-b border-cream-100">
-            <span className="text-sm font-semibold text-navy-800 font-[family-name:var(--font-playfair)]">
+            <span className="text-sm font-semibold text-navy-800 font-[family-name:var(--font-ibm-plex-sans)]">
               Illuminati Consulting
             </span>
             <button onClick={() => setMobileOpen(false)}

@@ -6,19 +6,16 @@ const FOOTER_LINKS: Record<string, { label: string; href: string; soon?: boolean
   Company: [
     { label: 'About Us', href: '/home' },
     { label: 'Our Services & Offerings', href: '/services' },
-    { label: 'Explore Hub', href: '/explore' },
     { label: 'Careers', href: '/careers' },
   ],
   Resources: [
+    { label: 'Explore Hub', href: '/explore' },
     { label: 'Use Cases', href: '/explore#use-cases' },
-    { label: 'Case Studies', href: '/explore#testimonials' },
     { label: 'Partners & Advisors', href: '/partners', soon: true },
-    { label: 'Leadership Speaks', href: '/clients' },
+    { label: 'Leadership Speaks', href: '/clients', soon: true },
   ],
   Connect: [
     { label: 'Contact Us', href: '/contact' },
-    { label: 'Clients', href: '/clients' },
-    { label: 'Become a Partner', href: '/partners', soon: true },
   ],
 };
 
@@ -34,7 +31,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2.5 mb-5">
               <img src="/logowhite.png" alt="Illuminati Consulting" className="w-9 h-9 object-contain" />
               <div>
-                <div className="text-sm font-semibold font-[family-name:var(--font-ibm-plex-serif)] text-white">Illuminati Consulting</div>
+                <div className="text-sm font-semibold font-[family-name:var(--font-ibm-plex-sans)] text-white">Illuminati Consulting</div>
                 <div className="text-[10px] text-gold-400/70 tracking-[0.15em] uppercase">Insights · Action · Value</div>
               </div>
             </Link>

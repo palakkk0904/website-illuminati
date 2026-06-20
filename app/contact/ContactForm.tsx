@@ -16,14 +16,26 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          subject: 'New query on website',
+          from_name: 'Illuminati Consulting Website',
+          name: `${form.firstName} ${form.lastName}`,
+          email: form.email,
+          message: `${form.firstName} ${form.lastName}, ${form.email} has raised interest in us on our website. Get back to them.`,
+        }),
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        console.error('Web3Forms error:', res.status, data);
+        throw new Error(data?.message || 'Request failed');
+      }
       setStatus('success');
-    } catch {
+    } catch (err) {
+      console.error('Contact form submit failed:', err);
       setStatus('error');
     }
   };

@@ -31,7 +31,7 @@ const TEAM = [
   {
     initials: 'KA',
     name: 'Kaushik Agate',
-    title: 'Business Lead',
+    title: 'Business Head',
     photo: '/founders/kaushik.jpg',
     bio: [
       '10+ years across Data & Analytics — spanning the full AI lifecycle from problem framing to production deployment.',

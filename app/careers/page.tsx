@@ -111,7 +111,7 @@ export default function CareersPage() {
                   </div>
                   <div className="flex-shrink-0 lg:pt-1">
                     <a
-                      href={`mailto:hello@illuminaticonsulting.ai?subject=Application — ${encodeURIComponent(role.title)}&body=Hi Kaushik,%0A%0AI would like to apply for the ${encodeURIComponent(role.title)} role.%0A%0A`}
+                      href={`mailto:kaushik.agate@illuminaticonsulting.ai?subject=Application — ${encodeURIComponent(role.title)}&body=Hi Kaushik,%0A%0AI would like to apply for the ${encodeURIComponent(role.title)} role.%0A%0A`}
                       className="btn-gold inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap"
                     >
                       Apply Now <ArrowRight size={14} />
@@ -131,7 +131,7 @@ export default function CareersPage() {
               We are always interested in exceptional practitioners. Send us a note.
             </p>
             <a
-              href="mailto:hello@illuminaticonsulting.ai?subject=Speculative Application&body=Hi Kaushik,%0A%0AI would like to introduce myself and explore opportunities at Illuminati Consulting.%0A%0A"
+              href="mailto:kaushik.agate@illuminaticonsulting.ai?subject=Speculative Application&body=Hi Kaushik,%0A%0AI would like to introduce myself and explore opportunities at Illuminati Consulting.%0A%0A"
               className="btn-gold inline-flex items-center gap-2 px-8 py-2.5 rounded-full text-sm font-semibold"
             >
               Send a Note <ArrowRight size={14} />
